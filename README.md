@@ -10,6 +10,23 @@ Entrega ROS 2 de los módulos A y B para que los equipos puedan probar Visión y
 
 El módulo A registra y reconoce rostros y localiza al destinatario de un pedido. B busca objetos con YOLO. Una cámara frontal puede alimentar ambos módulos. Se incluyen demos de terminal y un puente para HRI. Los eventos de llegada, agarre, regreso y entrega de la demo se introducen manualmente.
 
+## Objetos que detecta el modelo
+El peso `best.pt` incluido detecta **9 clases de objetos**. Usa estas etiquetas exactas al solicitar una búsqueda al Módulo B.
+
+| Etiqueta del modelo | Objeto |
+|---|---|
+| `bottle` | Botella |
+| `bowl` | Cuenco |
+| `redbull` | Lata de Red Bull |
+| `card` | Tarjeta |
+| `bag` | Bolsa |
+| `pringles` | Envase de Pringles |
+| `rubik` | Cubo de Rubik |
+| `fork` | Tenedor |
+| `spoon` | Cuchara |
+
+Por ejemplo, en la demo escribe `buscar spoon --timeout 60` para buscar una cuchara.
+
 ## Para empezar
 1. Elige [Lyrical](computer_vision_ws/docs/instalacion_lyrical.md) o [Humble](computer_vision_ws/docs/instalacion_humble.md).
 2. Sigue la [prueba A+B](computer_vision_ws/docs/prueba_a_b.md).
