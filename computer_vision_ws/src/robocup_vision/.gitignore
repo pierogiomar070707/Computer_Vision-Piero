@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+build/
+install/
+log/
+runs/
+.ipynb_checkpoints/
+# Los modelos faciales se descargan con verificación.
+models/*.onnx
+# Otros entrenamientos se mantienen fuera de la entrega.
+models/*.pt
+!models/best.pt

@@ -1,0 +1,12 @@
+diff --git a/hri_orchestrator/hri_orchestrator/task_orchestrator_node.py b/hri_orchestrator/hri_orchestrator/task_orchestrator_node.py
+--- a/hri_orchestrator/hri_orchestrator/task_orchestrator_node.py
++++ b/hri_orchestrator/hri_orchestrator/task_orchestrator_node.py
+@@ -132,6 +132,7 @@
+         self.ir('sala')
+         if not self.c.vision.esperar_persona_al_frente(invitado):
+-            self.get_logger().warn(f'Vision no confirmo que {invitado} esta al frente')
++            self.estado(f'entrega pendiente para {invitado}: destinatario sin confirmar')
++            raise RuntimeError(f'Entrega detenida: Vision no confirmo a {invitado}')
+         self.decir('aqui_esta', nombre=nombre, objeto=orden['objeto'])
+         entregado = self.c.garra.entregar()
+         self.estado(f'orden terminada para {invitado}' if entregado else f'entrega sin confirmar para {invitado}')

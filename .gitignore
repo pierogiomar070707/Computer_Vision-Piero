@@ -1,0 +1,13 @@
+**/.venv*/
+**/build/
+**/install/
+**/log/
+**/__pycache__/
+*.py[cod]
+**/.pytest_cache/
+**/.ipynb_checkpoints/
+**/runs/
+**/face_data/
+**/people/
+**/personas_memoria.json
+**/detecciones.json

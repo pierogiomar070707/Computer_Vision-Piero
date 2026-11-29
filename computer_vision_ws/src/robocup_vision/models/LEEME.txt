@@ -1,0 +1,1 @@
+Coloca aquí tu modelo entrenado: best.pt o best.onnx. No se incluye ningún peso entrenado.
