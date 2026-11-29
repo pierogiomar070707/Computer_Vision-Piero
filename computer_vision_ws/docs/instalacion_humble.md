@@ -7,14 +7,14 @@ Requisitos previos, ROS 2 Humble instalado en /opt/ros/humble, Git, acceso a Int
 En una carpeta destinada al proyecto, clona y entra al workspace. Si ya lo clonaste, entra en su computer_vision_ws/.
 
 ```bash
-git clone https://github.com/pierogiomar070707/Computer_Vision-Piero.git
+git clone --branch entrega-vision-ros2 https://github.com/pierogiomar070707/Computer_Vision-Piero.git
 cd Computer_Vision-Piero/computer_vision_ws
 bash scripts/instalar.sh humble
 ```
 
 El instalador prepara paquetes Ubuntu, crea .venv_ros con acceso a los paquetes ROS del sistema, instala dependencias de A/B, descarga y verifica YuNet/SFace y compila robocup_vision. Necesita sudo para apt. Conserva el peso best.pt que acompaña la entrega.
 
-Para probar una rama de revisión, clónala mediante `git clone --branch NOMBRE_RAMA URL`. Los comandos anteriores usan la rama predeterminada.
+Los comandos descargan la rama entrega-vision-ros2 de esta entrega. Después de incorporarla a main también podrás clonar la rama predeterminada.
 
 ## Comprobar y ejecutar
 En cada terminal nueva, desde el workspace:
