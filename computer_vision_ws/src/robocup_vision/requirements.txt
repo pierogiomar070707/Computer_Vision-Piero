@@ -1,0 +1,3 @@
+# Dependencias para inferencia RGB con Logitech C270 (sin ROS 2).
+ultralytics>=8.4,<9
+opencv-python>=4.10,<5
