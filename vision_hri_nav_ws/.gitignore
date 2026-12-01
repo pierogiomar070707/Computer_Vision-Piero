@@ -8,3 +8,4 @@
 .env
 /src/vision/robocup_vision/models/*.onnx
 /src/hri/models/piper/
+/src/hri/models/vosk/

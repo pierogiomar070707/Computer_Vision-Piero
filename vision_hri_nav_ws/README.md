@@ -39,3 +39,7 @@ Para la prueba base con Visión simulada, usa la [guía HRI + Navegación](Prueb
 ## Archivos locales de cada instalación
 
 Los contenedores generan las compilaciones. Los reportes de ejecución quedan en `reportes/` y los registros faciales se generan durante la prueba en el contenedor de Visión. La instalación crea una sesión nueva para registrar a los participantes. Los hashes de los pesos faciales están en `src/vision/robocup_vision/config/face_models.json` y los de YOLO y Piper en el instalador.
+
+## Prueba integrada por voz
+
+Con el workspace instalado, sigue la [prueba con micrófono, parlante y cámara](Prueba_Voz_Vision_HRI_Milo.md). Milo conversa con Vosk y Piper, navega en Gazebo y usa la garra simulada.

@@ -12,7 +12,7 @@ if grep -Fxq milo <<< "$containers"; then
     fi
 fi
 
-for container in milo-vision-prueba milo-hri-prueba milo; do
+for container in milo-voz-prueba milo-vision-prueba milo-hri-prueba milo; do
     if grep -Fxq "$container" <<< "$containers"; then
         echo "Deteniendo $container..."
         docker stop "$container" >/dev/null

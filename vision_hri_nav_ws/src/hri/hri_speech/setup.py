@@ -14,6 +14,7 @@ setup(
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
         (os.path.join('share', package_name, 'config'), glob('config/*.yaml')),
+        (os.path.join('share', package_name, 'launch'), glob('launch/*.launch.py')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -26,6 +27,7 @@ setup(
         'console_scripts': [
             'stt_node = hri_speech.stt_node:main',
             'tts_node = hri_speech.tts_node:main',
+            'dialogo_milo = hri_speech.dialogo_milo:main',
             'timbre_node = hri_speech.timbre_node:main',
         ],
     },

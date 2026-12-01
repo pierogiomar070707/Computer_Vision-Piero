@@ -78,7 +78,7 @@ NOMBRES = {
 
 RELLENO = [
 
-    "go", "bring", "take", "put", "pick", "up", "place", "get", "give",
+    "go", "bring", "fetch", "please", "could", "you", "take", "put", "pick", "up", "place", "get", "give",
     "grab", "find", "carry", "move",
     "me", "it", "you", "i",
     "the", "a", "an",

@@ -1,6 +1,8 @@
 from functools import lru_cache
 from io import BytesIO
 from pathlib import Path
+import os
+import subprocess
 import wave
 
 import numpy as np
@@ -31,6 +33,15 @@ def hablar_con_piper(texto, modelo=DEFAULT_MODEL):
         with wave.open(buffer, "rb") as archivo_wav:
             frecuencia = archivo_wav.getframerate()
             audio = archivo_wav.readframes(archivo_wav.getnframes())
+    if os.environ.get("PULSE_SERVER"):
+        salida = os.environ.get("PULSE_SINK") or "@DEFAULT_SINK@"
+        subprocess.run(
+            ["pacat", "--playback", "--raw", "--format=s16le", "--channels=1",
+             f"--rate={frecuencia}", f"--device={salida}", "--volume=65536",
+             "--stream-name=Milo Piper"],
+            input=audio, check=True,
+        )
+        return
     sd.play(np.frombuffer(audio, dtype=np.int16), frecuencia)
     sd.wait()
 

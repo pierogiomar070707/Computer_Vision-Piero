@@ -318,3 +318,5 @@ docker exec milo bash -lc '
 ```
 
 Si compila, vuelve a ejecutar la terminal 1. Si el contenedor no existe, la terminal 1 es la que lo crea. Si tu copia carece de la imagen, revisa la opción `./sim.sh imagen` del repositorio de Milo para construirla. Si falta `hri_orchestrator`, repite el bloque de compilación de la terminal 2 y reinicia Garra y el orquestador. Si alguna compilación falla, genera el reporte de la apartado 8 con el error presente.
+
+Para usar el micrófono y el parlante junto con la cámara, sigue la [prueba de voz de Milo](Prueba_Voz_Vision_HRI_Milo.md).

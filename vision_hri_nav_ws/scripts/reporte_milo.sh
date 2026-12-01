@@ -31,7 +31,7 @@ check() {
     check 'Rama de Milo' git -C "$milo" status --short --branch
     check 'Commit de Milo' git -C "$milo" log -1 --format='%h %s'
     check 'Mapa de simulación' ls -l "$milo/ros2_ws/src/andesrobot_slam/maps/casa.yaml"
-    for container in milo milo-hri-prueba milo-vision-prueba; do
+    for container in milo milo-hri-prueba milo-vision-prueba milo-voz-prueba; do
         check "Estado de $container" docker inspect "$container" \
             --format '{{.State.Status}} | imagen={{.Config.Image}} | red={{.HostConfig.NetworkMode}}'
         check "Dominio de $container" docker exec "$container" printenv ROS_DOMAIN_ID
@@ -68,7 +68,12 @@ check() {
             "$logs/navegacion.log" | head -n 25
     fi
 
-    for log in navegacion compilacion-milo compilacion-hri equipos orquestador estado pedido vision; do
+    if docker inspect milo-voz-prueba >/dev/null 2>&1; then
+        printf '\n--- Últimas 100 líneas del contenedor de voz ---\n'
+        docker logs --tail 100 milo-voz-prueba
+    fi
+
+    for log in navegacion compilacion-milo compilacion-hri equipos orquestador estado pedido vision voz; do
         if [[ -f "$logs/$log.log" ]]; then
             printf '\n--- Últimas 100 líneas de %s.log ---\n' "$log"
             tail -n 100 "$logs/$log.log"
