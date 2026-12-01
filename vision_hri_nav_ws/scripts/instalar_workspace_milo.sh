@@ -46,7 +46,7 @@ mkdir -p "$piper" "$workspace/reportes"
 voz_url=https://huggingface.co/rhasspy/piper-voices/resolve/375a0fe641dea077c2a47b4e9a056d6da521eed3/en/en_US/lessac/medium
 descargar_voz() {
     local archivo="$1" sha="$2" temporal
-    if printf '%s  %s\n' "$sha" "$piper/$archivo" | sha256sum -c --status 2>/dev/null; then
+    if printf '%s  %s\n' "$sha" "$piper/$archivo" | sha256sum -c --status >/dev/null 2>&1; then
         return
     fi
     temporal="$(mktemp "$piper/.descarga.XXXXXX")"
