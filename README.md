@@ -48,7 +48,7 @@ Los nombres de las tablas corresponden a la configuración de las dos guías. La
 
 | Nodo | Cuándo se usa | Entradas y salidas principales |
 |---|---|---|
-| `/task_orchestrator_node` | Ambas partes | Recibe `/orquestador/iniciar` (Bool), publica el avance en `/orquestador/estado` (String) y coordina los pedidos y confirmaciones de Visión, Nav2 y Garra |
+| `/task_orchestrator_node` | Ambas partes | En la prueba por texto recibe `/orquestador/iniciar` (Bool). En la prueba por voz el servicio `/orquestador/iniciar_ronda` (SetBool) confirma si aceptó la ronda de uno o dos invitados. Publica el avance en `/orquestador/estado` (String) y coordina los pedidos y confirmaciones de Visión, Nav2 y Garra |
 | `/pedido_prueba_milo` | Parte 1 | Inicia el reto y responde a `/hri/escuchar` con frases en `/hri/speech_text`. Responde a `/hri/llm/entrada` y `/hri/bert/entrada` en sus respectivos tópicos de salida |
 | `/tts_node` (Piper) | Parte 2 | Recibe frases en `/hri/say`, reproduce la voz por el parlante y publica `/hri/hablando` |
 | `/stt_node` (Vosk) | Parte 2 | Recibe el turno en `/hri/escuchar`, consulta `/hri/hablando` y publica la transcripción del micrófono en `/hri/speech_text` |

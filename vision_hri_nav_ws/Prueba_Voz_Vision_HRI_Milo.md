@@ -312,7 +312,7 @@ cd "$HOME/vision_hri_nav_ws"
 bash scripts/iniciar_reto_voz_milo.sh 2
 ```
 
-Cada bloque comprueba la ruta desde la posición actual, configura el número de invitados y envía una sola orden de inicio. Espera `inicio del reto` y `yendo a puerta (puerta_sim)` en la terminal del orquestador. Aunque la terminal de control ya muestre el prompt, espera a ver `reto terminado` antes de iniciar otra ronda. Si cerraste el orquestador con Ctrl+C, arranca primero el paso 6. Si ya cerraste toda la simulación, comienza por el paso 0.
+Cada bloque comprueba la ruta desde la posición actual, solicita una sola ronda con la cantidad de invitados elegida y espera la respuesta del orquestador. Cuando veas `CONFIRMADO: el orquestador aceptó la ronda`, la solicitud ya fue aceptada. Si ves `PENDIENTE` después de actualizar, recompila HRI (paso 3) y reinicia el orquestador (paso 6). Espera `inicio del reto` y `yendo a puerta (puerta_sim)` en la terminal del orquestador. Aunque la terminal de control ya muestre el prompt, espera a ver `reto terminado` antes de iniciar otra ronda. Si cerraste el orquestador con Ctrl+C, arranca primero el paso 6. Si ya cerraste toda la simulación, comienza por el paso 0.
 
 1. Cuando Milo llegue a la puerta y pida nombre y bebida, espera a que termine de hablar. Di **“My name is Alex and my favorite drink is water.”**
 2. Cuando escuches “Please look at the camera so I can register your face”, mira a la cámara y mantén tu rostro centrado hasta que Milo confirme el registro. En el visor, el registro confirmado debe mostrar su nombre en el panel facial.

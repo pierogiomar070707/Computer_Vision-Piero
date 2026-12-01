@@ -5,6 +5,7 @@ import rclpy
 from rclpy.executors import MultiThreadedExecutor
 from rclpy.node import Node
 from std_msgs.msg import Bool
+from std_srvs.srv import SetBool
 
 from hri_orchestrator.conectores import Conectores, cargar_yaml
 
@@ -27,6 +28,7 @@ class TaskOrchestratorNode(Node):
         self.invitados = {}
         self.corriendo = threading.Lock()
         self.create_subscription(Bool, '/orquestador/iniciar', self.on_iniciar, 10)
+        self.create_service(SetBool, '/orquestador/iniciar_ronda', self.on_ronda)
         self.get_logger().info('task_orchestrator_node listo: /orquestador/iniciar true para empezar el reto')
         if self.get_parameter('auto_iniciar').value:
             self.iniciar()
@@ -35,15 +37,23 @@ class TaskOrchestratorNode(Node):
         if msg.data:
             self.iniciar()
 
-    def iniciar(self):
+    def on_ronda(self, solicitud, respuesta):
+        respuesta.success = self.iniciar(solicitud.data)
+        respuesta.message = 'Ronda aceptada' if respuesta.success else 'Ya hay un reto en curso'
+        return respuesta
+
+    def iniciar(self, solo_primero=None):
         if not self.corriendo.acquire(blocking=False):
             self.get_logger().warn('el reto ya esta corriendo')
-            return
-        threading.Thread(target=self.correr, daemon=True).start()
+            return False
+        if solo_primero is None:
+            solo_primero = self.get_parameter('solo_primer_invitado').value
+        threading.Thread(target=self.correr, args=(solo_primero,), daemon=True).start()
+        return True
 
-    def correr(self):
+    def correr(self, solo_primero):
         try:
-            self.secuencia()
+            self.secuencia(solo_primero)
         except Exception as error:
             self.get_logger().error(f'el reto se detuvo: {error}')
         finally:
@@ -194,9 +204,8 @@ class TaskOrchestratorNode(Node):
         self.estado('bolsa recibida')
         return True
 
-    def secuencia(self):
+    def secuencia(self, solo_primero):
         self.invitados.clear()
-        solo_primero = self.get_parameter('solo_primer_invitado').value
         self.estado('inicio del reto')
         for invitado in ('invitado_1', 'invitado_2'):
             if not self.recibir_invitado(invitado):
