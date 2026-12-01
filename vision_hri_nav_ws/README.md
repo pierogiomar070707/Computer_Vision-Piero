@@ -1,0 +1,41 @@
+# Restaurar el workspace integrado de Milo
+
+Esta carpeta reúne HRI, Visión, el panel de cámara, los scripts de prueba y el perfil de giro. La instalación recupera la revisión de Milo que se usó en el PC de desarrollo, verifica los modelos por SHA-256 y prepara la imagen `milo:humble`. El recorrido se prueba en Gazebo con Nav2 y Garra simulada.
+
+## 1. Preparar el PC
+
+Usa Ubuntu de 64 bits con una sesión de escritorio, Internet y cámara USB para seguir la prueba con webcam. Docker Engine con Compose v2 debe estar instalado y accesible desde tu usuario. En el PC de desarrollo se usó Ubuntu 26.04 con ROS 2 Humble dentro de Docker. Comprueba los requisitos antes de clonar. [Instalación de Docker en Ubuntu](https://docs.docker.com/engine/install/ubuntu/)
+
+```bash
+sudo apt update
+sudo apt install -y git curl python3 xauth x11-xserver-utils
+docker info --format '{{.ServerVersion}}'
+docker compose version
+```
+
+Si Docker devuelve un error de permisos, configura el acceso de tu usuario y vuelve a iniciar sesión. [Acceso a Docker sin sudo](https://docs.docker.com/engine/install/linux-postinstall/)
+
+## 2. Clonar e instalar
+
+```bash
+cd "$HOME"
+git clone https://github.com/pierogiomar070707/Computer_Vision-Piero.git
+cd Computer_Vision-Piero/vision_hri_nav_ws
+bash scripts/instalar_workspace_milo.sh
+```
+
+Espera `Workspace preparado en .../vision_hri_nav_ws`. El instalador crea `$HOME/vision_hri_nav_ws` como enlace a la carpeta clonada para que los comandos de la guía funcionen. Si ya tienes una carpeta en esa ruta, conserva tu copia con otro nombre antes de volver a ejecutar. Mantén el repositorio clonado en su ubicación o actualiza el enlace si lo mueves.
+
+Se recupera Milo en `$HOME/robotics_lab/projects/robocup/milo_simulation/milo_ws`, fijado al commit `5da11d5bacb46239a00a28e6a47386bfe790adb5`. El instalador descarga YuNet, SFace y la voz Lessac desde revisiones fijadas y verifica sus hashes. El peso YOLO `best.pt` se incluye y también se verifica. La voz se prepara para HRI. El pedido de la guía puede enviarse por texto.
+
+Si `milo:humble` falta, el instalador la construye con la receta de la revisión fijada. La primera compilación puede tardar. Si ya tienes esa imagen, comprueba sus dependencias y reutilízala. Las dependencias que Ubuntu y ROS sirven mediante APT pueden variar con el tiempo. La instalación recupera el código, la configuración y los pesos de esta entrega.
+
+## 3. Ejecutar la prueba
+
+Sigue desde el apartado 0 de la [guía de Visión, HRI y Navegación](Prueba_Vision_HRI_Navegacion_Milo.md). La guía abre el panel de video si lo eliges y explica cuándo mostrar el rostro y el objeto. En la prueba, la cámara debe publicar en `/camera/image_raw` o en el tópico configurado en el apartado 5.
+
+Para la prueba base con Visión simulada, usa la [guía HRI + Navegación](Prueba_HRI_Navegacion_Milo.md). El [plan de integración](PLAN_INTEGRACION.md) conserva el registro del reto y las referencias de los equipos.
+
+## Archivos locales de cada instalación
+
+Los contenedores generan las compilaciones. Los reportes de ejecución quedan en `reportes/` y los registros faciales se generan durante la prueba en el contenedor de Visión. La instalación crea una sesión nueva para registrar a los participantes. Los hashes de los pesos faciales están en `src/vision/robocup_vision/config/face_models.json` y los de YOLO y Piper en el instalador.

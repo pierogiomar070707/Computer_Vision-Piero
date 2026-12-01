@@ -1,0 +1,6 @@
+# La velocidad mínima y la aceleración se comparten entre ambos barridos.
+# Velocidades en rad/s y aceleración en rad/s².
+min_rotational_vel: 0.10
+max_rotational_vel: 0.20
+max_rotational_vel_persona: 0.15
+rotational_acc_lim: 0.35

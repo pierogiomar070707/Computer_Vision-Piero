@@ -1,0 +1,3 @@
+# Solo necesario cuando se usa un modelo .onnx
+-r requirements.txt
+onnxruntime

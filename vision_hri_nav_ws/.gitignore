@@ -1,0 +1,10 @@
+/reportes/
+**/build/
+**/install/
+**/log/
+**/__pycache__/
+**/.pytest_cache/
+*.pyc
+.env
+/src/vision/robocup_vision/models/*.onnx
+/src/hri/models/piper/

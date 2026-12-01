@@ -1,0 +1,15 @@
+{
+  "pythonVersion": "3.10",
+  "typeCheckingMode": "standard",
+  "reportPrivateLocalImportUsage": "none",
+  "extraPaths": [
+    "/opt/ros/humble/lib/python3.10/site-packages",
+    "/opt/ros/humble/local/lib/python3.10/dist-packages",
+    "hri_speech",
+    "hri_bert",
+    "hri_llm",
+    "hri_orchestrator",
+    "hri_bringup"
+  ],
+  "exclude": ["**/build", "**/install", "**/log"]
+}

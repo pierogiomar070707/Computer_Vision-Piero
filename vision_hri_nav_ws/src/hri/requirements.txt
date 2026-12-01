@@ -1,0 +1,19 @@
+# Librerias de PYTHON (pip) que necesita el repositorio HRI. Una por linea.
+# Cada equipo agrega las suyas en su seccion. Se puede fijar la version: vosk==0.3.45
+# Despues de editar este archivo:  docker compose build
+
+# ---------- Audio, STT y TTS (hri_speech) - Allisson y Felipe ----------
+vosk
+sounddevice
+numpy
+piper-tts==1.3.0
+
+# ---------- LLM (hri_llm) - Juliana y Sara ----------
+ollama
+pydantic
+
+# ---------- BERT (hri_bert) ----------
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1+cpu; platform_machine == "x86_64"
+torch==2.5.1; platform_machine == "aarch64"
+transformers==4.46.3
