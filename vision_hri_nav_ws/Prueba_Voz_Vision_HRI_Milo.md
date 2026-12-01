@@ -1,4 +1,6 @@
-# Prueba de voz y cámara con Milo en Gazebo
+# Entrega 3 · Parte 2 · Interacción por voz con Milo
+
+La persona responde por un micrófono real, escucha a Milo por un parlante real y muestra el rostro y el objeto a la cámara. Vosk transcribe las respuestas en inglés y Piper reproduce la voz de Milo. Nav2 mueve al robot en Gazebo. La garra confirma el agarre y la entrega por software. El objeto permanece en manos del equipo durante la demostración.
 
 Usa el micrófono, el parlante y la cámara conectados al PC. Vosk transcribe lo que dices en inglés y Piper reproduce las respuestas de Milo. El intérprete de esta prueba acepta frases de registro y pedidos de objetos en inglés. Visión usa las imágenes de la cámara, Nav2 mueve a Milo en Gazebo y el simulador de Garra confirma el agarre y la entrega.
 
