@@ -1,4 +1,4 @@
-# Restaurar el workspace integrado de Milo
+# Instalar la integración de Milo · HRI, Visión y Navegación
 
 Esta carpeta reúne HRI, Visión, el panel de cámara, los scripts de prueba y el perfil de giro. La instalación recupera la revisión de Milo que se usó en el PC de desarrollo, verifica los modelos por SHA-256 y prepara la imagen `milo:humble`. El recorrido se prueba en Gazebo con Nav2 y Garra simulada.
 
@@ -26,7 +26,7 @@ bash scripts/instalar_workspace_milo.sh
 
 Espera `Workspace preparado en .../vision_hri_nav_ws`. El instalador crea `$HOME/vision_hri_nav_ws` como enlace a la carpeta clonada para que los comandos de la guía funcionen. Si ya tienes una carpeta en esa ruta, conserva tu copia con otro nombre antes de volver a ejecutar. Mantén el repositorio clonado en su ubicación o actualiza el enlace si lo mueves.
 
-Se recupera Milo en `$HOME/robotics_lab/projects/robocup/milo_simulation/milo_ws`, fijado al commit `5da11d5bacb46239a00a28e6a47386bfe790adb5`. El instalador descarga YuNet, SFace y la voz Lessac desde revisiones fijadas y verifica sus hashes. El instalador copia `best.pt` desde la entrega A+B incluida en el mismo repositorio y verifica su hash. La voz se prepara para HRI. El pedido de la guía puede enviarse por texto.
+Se recupera Milo en `$HOME/robotics_lab/projects/robocup/milo_simulation/milo_ws`, fijado al commit `5da11d5bacb46239a00a28e6a47386bfe790adb5`. El instalador descarga YuNet, SFace y la voz Lessac desde revisiones fijadas y verifica sus hashes. El instalador copia `best.pt` desde la entrega A+B incluida en el mismo repositorio y verifica su hash. Para la prueba por voz, conecta también un micrófono y un parlante al PC. El primer arranque de voz construye la imagen adicional `milo:humble-voz` y descarga el modelo inglés de Vosk. Para probar por texto basta con la instalación común.
 
 Si `milo:humble` falta, el instalador la construye con la receta de la revisión fijada. La primera compilación puede tardar. Si ya tienes esa imagen, comprueba sus dependencias y reutilízala. Las dependencias que Ubuntu y ROS sirven mediante APT pueden variar con el tiempo. La instalación recupera el código, la configuración y los pesos de esta entrega.
 

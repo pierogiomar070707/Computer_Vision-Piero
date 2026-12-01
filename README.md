@@ -2,9 +2,16 @@
 
 En el reto, Milo recibe a un invitado, recuerda su cara y su pedido, busca el objeto y vuelve a identificar al destinatario. La **Entrega 3** reúne los equipos en un workspace ROS 2 Humble con Docker. La **Entrega 2** permite trabajar en los módulos de visión por separado.
 
+## Instalación en un PC nuevo
+
+| Qué quieres ejecutar | Guía de instalación |
+|---|---|
+| **Entrega 3 · Milo integrado** con HRI, cámara real, navegación en Gazebo y garra simulada. Una instalación para las pruebas por texto y por voz. | [Instalar la integración de Milo desde cero con Docker y ROS 2 Humble](vision_hri_nav_ws/README.md) |
+| **Entrega 2 · Visión A+B** para trabajar con reconocimiento facial y detección de objetos por separado. | [Instalar A+B en ROS 2 Lyrical](computer_vision_ws/docs/instalacion_lyrical.md) · [Instalar A+B en ROS 2 Humble](computer_vision_ws/docs/instalacion_humble.md) |
+
 ## Entrega 3 · Workspace integrado de Milo
 
-En un PC nuevo, sigue los pasos 1 y 2 de la [instalación de Milo](vision_hri_nav_ws/README.md) para clonar el repositorio completo y preparar el workspace con Docker. Una sola instalación sirve para ambas partes. Puedes empezar por cualquiera.
+Una vez preparado el workspace, elige la prueba según cómo quieras darle el pedido a Milo.
 
 En ambas pruebas, Nav2 mueve a Milo en Gazebo y la garra simulada envía las confirmaciones de agarre y entrega. En ninguna se recoge ni se entrega físicamente el objeto.
 
