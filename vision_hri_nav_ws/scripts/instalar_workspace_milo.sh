@@ -39,6 +39,8 @@ fi
 
 python3 "$workspace/scripts/descargar_modelos_a.py"
 modelos="$workspace/src/vision/robocup_vision/models"
+cp -- "$workspace/../computer_vision_ws/src/robocup_vision/models/best.pt" "$modelos/best.pt"
+chmod a+r "$modelos/"*.onnx
 printf '%s  %s\n' fde1b57d0b4d875103b39648e62e8944f3e82afd73ef1c86cb14226f22b91e46 "$modelos/best.pt" | sha256sum -c -
 
 piper="$workspace/src/hri/models/piper"
