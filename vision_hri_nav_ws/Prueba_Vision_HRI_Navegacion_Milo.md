@@ -1,4 +1,6 @@
-# Probar Visión con HRI, Nav2 y Garra simulada
+# Entrega 3 · Parte 1 · Interacción por texto con Milo
+
+Un script envía por texto el nombre del invitado y su pedido para emular la conversación. La cámara real registra el rostro, detecta el objeto y reconoce al destinatario. Nav2 mueve al robot en Gazebo. La garra confirma el agarre y la entrega por software. El objeto permanece en manos del equipo durante la demostración.
 
 Usa esta guía para que los resultados de Visión provengan de imágenes. La primera prueba registra a Alex, busca una cuchara sobre la mesa del comedor, regresa a la sala y comprueba el rostro antes de ordenar la entrega. El modelo disponible reconoce `spoon` y `bowl`. Para dos invitados, Sam pide el tazón.
 
