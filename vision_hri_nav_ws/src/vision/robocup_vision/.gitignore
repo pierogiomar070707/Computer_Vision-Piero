@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+build/
+install/
+log/
+runs/
+.ipynb_checkpoints/
+# Evitar subir modelos grandes a Git por accidente; para ZIP puedes incluirlos.
+models/*.pt
+models/*.onnx

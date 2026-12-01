@@ -1,0 +1,27 @@
+# Paquetes del SISTEMA (apt) que necesita el repositorio HRI. Uno por linea.
+# Los que terminan en "# opcional" pueden no existir: si fallan, la instalacion sigue.
+# Despues de editar este archivo:  docker compose build
+
+# ---------- ROS 2 y compilacion ----------
+python3-pip
+python3-yaml
+python3-colcon-common-extensions
+ros-humble-nav2-msgs
+
+# ---------- Audio (hri_speech) ----------
+libportaudio2
+portaudio19-dev
+alsa-utils
+libasound2-plugins
+pulseaudio-utils
+
+# ---------- TTS (hri_speech) ----------
+espeak-ng
+libespeak-ng-dev
+mbrola
+mbrola-us1
+mbrola-us2    # opcional
+
+# ---------- Herramientas ----------
+wget
+unzip

@@ -106,4 +106,10 @@ Los modelos faciales YuNet y SFace se descargan con verificación de integridad.
 | `Pose_Estimate/` | Experimentos de postura |
 | `docs/README_anterior.md` | Presentación anterior del repositorio |
 
-El código ROS se mantiene en una sola copia. Las guías por distribución contienen las diferencias de preparación. Las mejoras se preparan en ramas de trabajo y se incorporan mediante pull requests.
+La entrega A+B usa el mismo código en Lyrical y Humble. Las guías por distribución contienen las diferencias de preparación. Las mejoras se preparan en ramas de trabajo y se incorporan mediante pull requests.
+
+## Entrega 3 · Workspace integrado de Milo
+
+La carpeta `vision_hri_nav_ws/` reúne la revisión integrada de Visión, HRI y los scripts para levantar Nav2 de Milo en Gazebo. Incluye el panel con tres vistas, giros configurables para objeto y destinatario y la prueba por texto de uno o dos invitados con Garra simulada.
+
+Empieza con la [instalación desde cero](vision_hri_nav_ws/README.md) y luego sigue la [guía de prueba integrada](vision_hri_nav_ws/Prueba_Vision_HRI_Navegacion_Milo.md).
