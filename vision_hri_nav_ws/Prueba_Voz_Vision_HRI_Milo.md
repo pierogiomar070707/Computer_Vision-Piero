@@ -296,27 +296,37 @@ Continúa al paso 9 cuando escuches «Hello, I am Milo» en ambas pruebas. Si ap
 
 ## 9. Hacer la entrega por voz
 
-En la misma terminal de control, inicia el reto con este comando:
+Usa la **terminal de control**. Mantén abiertas las terminales de los pasos anteriores. Al mostrar `reto terminado`, Milo se queda quieto en la última posición y el orquestador espera una nueva orden. Para empezar o repetir, elige **uno** de estos dos bloques. Puedes cambiar la cantidad de invitados entre retos desde la misma terminal, sin recompilar ni reiniciar los nodos.
+
+**Una persona.** Milo vuelve a la puerta, atiende a un invitado y termina después de la entrega.
 
 ```bash
 cd "$HOME/vision_hri_nav_ws"
-docker cp src/hri/hri_orchestrator/config/casa_lugares.yaml milo:/tmp/milo-lugares-prueba.yaml &&
-docker exec -i milo bash -lc 'source /opt/ros/humble/setup.bash && python3 -' < scripts/verificar_puerta_gazebo.py &&
-docker exec milo-hri-prueba bash -lc '
-  source /opt/ros/humble/setup.bash
-  ros2 topic pub --once /orquestador/iniciar std_msgs/msg/Bool "{data: true}"
-'
+bash scripts/iniciar_reto_voz_milo.sh 1
 ```
 
-El bloque comprueba la posición de Milo en Gazebo y pide a Nav2 un camino antes de iniciar el reto. Si aparece `PENDIENTE`, comprueba que Gazebo esté en marcha y que la simulación esté reproduciéndose. Repite este bloque con Milo quieto y el orquestador del paso 6 abierto. Si aparece `LISTO`, el mismo bloque ya inicia el reto.
+**Dos personas.** Milo atiende al primer invitado, vuelve por el segundo y continúa con las presentaciones y la bolsa.
+
+```bash
+cd "$HOME/vision_hri_nav_ws"
+bash scripts/iniciar_reto_voz_milo.sh 2
+```
+
+Cada bloque comprueba la ruta desde la posición actual, configura el número de invitados y envía una sola orden de inicio. Espera `inicio del reto` y `yendo a puerta (puerta_sim)` en la terminal del orquestador. Aunque la terminal de control ya muestre el prompt, espera a ver `reto terminado` antes de iniciar otra ronda. Si cerraste el orquestador con Ctrl+C, arranca primero el paso 6. Si ya cerraste toda la simulación, comienza por el paso 0.
 
 1. Cuando Milo llegue a la puerta y pida nombre y bebida, espera a que termine de hablar. Di **“My name is Alex and my favorite drink is water.”**
-2. Cuando el orquestador muestre `CAMARA` para el registro, centra el rostro de Alex. En el visor, el registro confirmado debe mostrar su nombre en el panel facial.
-3. Cuando Milo llegue al sofá y pregunte qué quieres, espera a que termine de hablar. Di **“Bring me the spoon from the dining table.”**
+2. Cuando escuches “Please look at the camera so I can register your face”, mira a la cámara y mantén tu rostro centrado hasta que Milo confirme el registro. En el visor, el registro confirmado debe mostrar su nombre en el panel facial.
+3. Cuando Milo llegue al sofá y pregunte qué quieres, espera a que termine de hablar. Di **“Bring me the spoon from the dining table.”** Si escuchas “Could you repeat your order, please?”, espera a que Milo termine la frase y repite el pedido completo. Milo abrirá otro turno de escucha cada vez que lo necesite.
 4. Cuando llegue a la mesa y pida la cuchara, muéstrala a la cámara. Retírala después de que Garra simulada confirme el agarre.
 5. Cuando Milo regrese a la sala y busque al destinatario, centra otra vez el rostro de Alex. El resultado esperado es `orden terminada para invitado_1`.
 
-Para probar con dos invitados, reinicia el orquestador con `solo_primer_invitado:=false`. La segunda persona puede decir **“My name is Sam and my favorite drink is tea”** y pedir **“Bring me the bowl from the dining table.”** Usa un rostro distinto durante su registro y confirmación. Puedes mostrar una bolsa cuando Milo la pida después de las entregas.
+Si elegiste dos invitados, espera a que Milo vuelva a la puerta. La segunda persona puede decir **“My name is Sam and my favorite drink is tea”** y pedir **“Bring me the bowl from the dining table.”** Usa un rostro distinto durante su registro y confirmación. Muestra una bolsa cuando Milo la pida después de las dos entregas. El final de esta ronda es `bolsa recibida` seguido de `reto terminado`.
+
+**Repetir después de una entrega.** Cuando aparezca `reto terminado` en el orquestador, vuelve a la misma terminal de control. Pulsa ↑ y Enter para repetir el último comando, o ejecuta `bash scripts/iniciar_reto_voz_milo.sh 2` para pasar de uno a dos invitados. También puedes volver a `1` en la siguiente ronda. Milo parte desde donde quedó, regresa a la puerta y registra de nuevo a los invitados. Mantén activos la cámara, Visión, voz, Gazebo, Garra y el orquestador durante todas las rondas.
+
+**Pedido alternativo con Red Bull.** Cuando Milo pida la orden, di **“Bring me the Red Bull from the dining table.”** Muestra la lata a la cámara cuando Milo llegue a la mesa. Si omites el lugar, Milo irá al refrigerador. El orquestador debe registrar `redbull` como clase del objeto.
+
+Si ya tenías HRI y voz abiertos al actualizar el catálogo, recompila con el bloque del paso 3 y vuelve a arrancar Garra simulada y el orquestador. Reinicia también el contenedor de voz como indica el paso 10 para que el intérprete cargue el catálogo nuevo.
 
 ## 10. Diagnóstico y entrega a Garra
 

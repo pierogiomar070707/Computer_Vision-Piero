@@ -83,6 +83,7 @@ class TaskOrchestratorNode(Node):
                 break
         self.invitados[invitado] = datos
         nombre = datos['nombre'] or invitado
+        self.decir('mirar_camara')
         self.estado(f'CAMARA: muestra el rostro de {invitado} para registrar a {nombre}')
         if not self.c.vision.registrar_persona(invitado, nombre=nombre):
             self.estado(f'reto detenido: Vision no confirmo el registro de {invitado}')
@@ -108,8 +109,10 @@ class TaskOrchestratorNode(Node):
         return True
 
     def entender_orden(self, nombre):
-        for intento in range(self.get_parameter('intentos').value):
-            self.decir('pedir_orden' if intento == 0 else 'repetir_orden', nombre=nombre)
+        pregunta = 'pedir_orden'
+        while rclpy.ok():
+            self.decir(pregunta, nombre=nombre)
+            pregunta = 'repetir_orden'
             texto = self.c.hri.escuchar('orden')
             self.get_logger().info(f'[invitado] "{texto}"')
             if not texto:
@@ -192,13 +195,15 @@ class TaskOrchestratorNode(Node):
         return True
 
     def secuencia(self):
+        self.invitados.clear()
+        solo_primero = self.get_parameter('solo_primer_invitado').value
         self.estado('inicio del reto')
         for invitado in ('invitado_1', 'invitado_2'):
             if not self.recibir_invitado(invitado):
                 return
             if not self.traer_objeto(invitado):
                 return
-            if self.get_parameter('solo_primer_invitado').value:
+            if solo_primero:
                 self.estado('reto terminado')
                 return
         self.presentar()

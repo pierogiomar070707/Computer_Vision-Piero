@@ -23,9 +23,9 @@ lugares:
 
 objetos:
   bowl: bowl
-  red bull: redbull_can
-  redbull: redbull_can
-  bull: redbull_can
+  red bull: redbull
+  redbull: redbull
+  bull: redbull
   card: card
   fork: fork
   spoon: spoon
@@ -44,7 +44,7 @@ ubicacion_objetos:
   spoon: cabinet
   pringles: cabinet
   cup: cabinet
-  redbull_can: refrigerator
+  redbull: refrigerator
   bottle: refrigerator
   card: coffee_table
   rubik_cube: shelf
