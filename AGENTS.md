@@ -1,5 +1,7 @@
 # Instrucciones para trabajar en este repositorio
-La entrega ROS 2 está en computer_vision_ws/. Lee su README, docs/validacion.md y docs/integracion_equipos.md antes de proponer cambios.
+Para la Entrega 3 integrada de Milo, lee vision_hri_nav_ws/README.md. Clona el repositorio completo y usa su instalador. Elige la Parte 1 para pedidos emulados por texto y la Parte 2 para micrófono y parlante reales. Ambas usan cámara real, navegación en Gazebo y garra simulada.
+
+La Entrega 2 de visión A+B está en computer_vision_ws/. Lee su README, docs/validacion.md y docs/integracion_equipos.md antes de proponer cambios.
 
 - Lyrical tiene compilación y pruebas locales documentadas. Humble incluye adaptación de dependencias y comandos, con validación de esta entrega pendiente.
 - Usa el mismo código de src/robocup_vision en ambas distribuciones. Documenta las diferencias de instalación en las guías correspondientes.

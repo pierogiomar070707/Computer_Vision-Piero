@@ -30,16 +30,20 @@ Se recupera Milo en `$HOME/robotics_lab/projects/robocup/milo_simulation/milo_ws
 
 Si `milo:humble` falta, el instalador la construye con la receta de la revisión fijada. La primera compilación puede tardar. Si ya tienes esa imagen, comprueba sus dependencias y reutilízala. Las dependencias que Ubuntu y ROS sirven mediante APT pueden variar con el tiempo. La instalación recupera el código, la configuración y los pesos de esta entrega.
 
-## 3. Ejecutar la prueba
+## 3. Elegir la prueba de la Entrega 3
 
-Sigue desde el apartado 0 de la [guía de Visión, HRI y Navegación](Prueba_Vision_HRI_Navegacion_Milo.md). La guía abre el panel de video si lo eliges y explica cuándo mostrar el rostro y el objeto. En la prueba, la cámara debe publicar en `/camera/image_raw` o en el tópico configurado en el apartado 5.
+En ambas pruebas, Nav2 mueve a Milo en Gazebo y la garra simulada envía las confirmaciones de agarre y entrega. En ninguna se recoge ni se entrega físicamente el objeto. Abre la guía elegida y empieza en su paso 0.
+
+### Parte 1 · Interacción por texto
+
+Un script envía por texto el nombre del invitado y su pedido para emular la conversación. La cámara real registra el rostro, detecta el objeto y reconoce al destinatario. [Abrir la guía](Prueba_Vision_HRI_Navegacion_Milo.md).
+
+### Parte 2 · Interacción por voz
+
+La persona responde por un micrófono real, escucha a Milo por un parlante real y muestra el rostro y el objeto a la cámara. Vosk transcribe las respuestas en inglés y Piper reproduce la voz de Milo. [Abrir la guía](Prueba_Voz_Vision_HRI_Milo.md).
 
 Para la prueba base con Visión simulada, usa la [guía HRI + Navegación](Prueba_HRI_Navegacion_Milo.md). El [plan de integración](PLAN_INTEGRACION.md) conserva el registro del reto y las referencias de los equipos.
 
 ## Archivos locales de cada instalación
 
 Los contenedores generan las compilaciones. Los reportes de ejecución quedan en `reportes/` y los registros faciales se generan durante la prueba en el contenedor de Visión. La instalación crea una sesión nueva para registrar a los participantes. Los hashes de los pesos faciales están en `src/vision/robocup_vision/config/face_models.json` y los de YOLO y Piper en el instalador.
-
-## Prueba integrada por voz
-
-Con el workspace instalado, sigue la [prueba con micrófono, parlante y cámara](Prueba_Voz_Vision_HRI_Milo.md). Milo conversa con Vosk y Piper, navega en Gazebo y usa la garra simulada.

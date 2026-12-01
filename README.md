@@ -110,6 +110,14 @@ La entrega A+B usa el mismo código en Lyrical y Humble. Las guías por distribu
 
 ## Entrega 3 · Workspace integrado de Milo
 
-La carpeta `vision_hri_nav_ws/` reúne la revisión integrada de Visión, HRI y los scripts para levantar Nav2 de Milo en Gazebo. Incluye el panel con tres vistas, giros configurables para objeto y destinatario y la prueba por texto de uno o dos invitados con Garra simulada.
+En un PC nuevo, sigue los pasos 1 y 2 de la [instalación de Milo](vision_hri_nav_ws/README.md) para clonar el repositorio completo y preparar el workspace con Docker. Una sola instalación sirve para ambas partes. Puedes empezar por cualquiera.
 
-Empieza con la [instalación desde cero](vision_hri_nav_ws/README.md) y luego sigue la [guía de prueba integrada](vision_hri_nav_ws/Prueba_Vision_HRI_Navegacion_Milo.md).
+En ambas pruebas, Nav2 mueve a Milo en Gazebo y la garra simulada envía las confirmaciones de agarre y entrega. En ninguna se recoge ni se entrega físicamente el objeto.
+
+### Parte 1 · Interacción por texto
+
+Un script envía por texto el nombre del invitado y su pedido para emular la conversación. La cámara real registra el rostro, detecta el objeto y reconoce al destinatario. [Abrir la guía](vision_hri_nav_ws/Prueba_Vision_HRI_Navegacion_Milo.md).
+
+### Parte 2 · Interacción por voz
+
+La persona responde por un micrófono real, escucha a Milo por un parlante real y muestra el rostro y el objeto a la cámara. Vosk transcribe las respuestas en inglés y Piper reproduce la voz de Milo. [Abrir la guía](vision_hri_nav_ws/Prueba_Voz_Vision_HRI_Milo.md).
