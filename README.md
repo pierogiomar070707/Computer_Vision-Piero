@@ -1,8 +1,90 @@
-# Computer Vision · RoboCup
+# Milo · Visión e integración para RoboCup@Home
 
-Visión proporciona percepción de personas y objetos para RoboCup@Home. El desarrollo actual integra registro y reconocimiento facial, localización del destinatario y búsqueda de objetos mediante nodos ROS 2.
+En el reto, Milo recibe a un invitado, recuerda su cara y su pedido, busca el objeto y vuelve a identificar al destinatario. La **Entrega 3** reúne los equipos en un workspace ROS 2 Humble con Docker. La **Entrega 2** permite trabajar en los módulos de visión por separado.
 
-## Estado actual
+## Entrega 3 · Workspace integrado de Milo
+
+En un PC nuevo, sigue los pasos 1 y 2 de la [instalación de Milo](vision_hri_nav_ws/README.md) para clonar el repositorio completo y preparar el workspace con Docker. Una sola instalación sirve para ambas partes. Puedes empezar por cualquiera.
+
+En ambas pruebas, Nav2 mueve a Milo en Gazebo y la garra simulada envía las confirmaciones de agarre y entrega. En ninguna se recoge ni se entrega físicamente el objeto.
+
+### Parte 1 · Interacción por texto
+
+Un script envía por texto el nombre del invitado y su pedido para emular la conversación. La cámara real registra el rostro, detecta el objeto y reconoce al destinatario. [Abrir la guía](vision_hri_nav_ws/Prueba_Vision_HRI_Navegacion_Milo.md).
+
+### Parte 2 · Interacción por voz
+
+La persona responde por un micrófono real, escucha a Milo por un parlante real y muestra el rostro y el objeto a la cámara. Vosk transcribe las respuestas en inglés y Piper reproduce la voz de Milo. [Abrir la guía](vision_hri_nav_ws/Prueba_Voz_Vision_HRI_Milo.md).
+
+### Cómo se coordina una entrega
+
+1. HRI inicia el reto. El orquestador pide a Nav2 que lleve a Milo a la puerta y obtiene el nombre y la bebida del invitado por texto o voz.
+2. Visión registra el rostro con el ID del invitado. Milo lo acompaña al sofá y recibe el pedido.
+3. Nav2 lleva a Milo al lugar del objeto. Allí empieza el giro de búsqueda. Cuando Visión confirma la clase pedida, el orquestador detiene el barrido y solicita el agarre.
+4. Con el agarre simulado confirmado, Milo vuelve a la sala, busca al destinatario y solicita la entrega cuando Visión confirma su identidad.
+
+### Nodos e interfaces ROS 2 de la Entrega 3
+
+Los nombres de las tablas corresponden a la configuración de las dos guías. La columna de entrada indica qué recibe el nodo y la de salida qué publica. Los servicios y las acciones están identificados explícitamente.
+
+#### Visión · Ambas partes
+
+| Nodo | Entrada | Salida |
+|---|---|---|
+| `/robocup_camera` (ejecutable `camera_node`) | Webcam del PC | `/camera/image_raw` alimenta los dos modelos |
+| `/hri_vision_bridge` | Órdenes HRI en `/vision/registrar_persona` y `/vision/buscar_objeto`. Resultados en `/vision/person_result` y `/vision/search_result` | Solicitudes a los modelos en `/vision/person_request` y `/vision/search_request`. Confirmaciones a HRI en `/vision/persona_registrada` y `/detected_object` |
+| `/person_registry` | Imagen, `/vision/person_request` y `/vision/verificar_destinatario` | `/vision/person_result`, `/vision/persona_al_frente` y video `/vision/person/image_annotated` |
+| `/object_search` | Imagen y `/vision/search_request` | `/vision/search_result`, video `/detections/image_annotated` y servicio `/vision/list_classes` |
+| `/milo_vision_view` (opcional) | Imagen original, ambos videos anotados y `/orquestador/estado` | Ventana con cámara, objeto y rostro. Se activa con `MILO_PREVIEW=true` |
+
+#### HRI · Orquestador y diálogo
+
+| Nodo | Cuándo se usa | Entradas y salidas principales |
+|---|---|---|
+| `/task_orchestrator_node` | Ambas partes | Recibe `/orquestador/iniciar` (Bool), publica el avance en `/orquestador/estado` (String) y coordina los pedidos y confirmaciones de Visión, Nav2 y Garra |
+| `/pedido_prueba_milo` | Parte 1 | Inicia el reto y responde a `/hri/escuchar` con frases en `/hri/speech_text`. Responde a `/hri/llm/entrada` y `/hri/bert/entrada` en sus respectivos tópicos de salida |
+| `/tts_node` (Piper) | Parte 2 | Recibe frases en `/hri/say`, reproduce la voz por el parlante y publica `/hri/hablando` |
+| `/stt_node` (Vosk) | Parte 2 | Recibe el turno en `/hri/escuchar`, consulta `/hri/hablando` y publica la transcripción del micrófono en `/hri/speech_text` |
+| `/dialogo_milo` | Parte 2 | Interpreta las frases en inglés mediante reglas. Para nombre y bebida usa `/hri/llm/entrada` → `/hri/llm/salida`. Para objeto y lugar usa `/hri/bert/entrada` → `/hri/bert/salida` |
+
+#### Navegación · Gazebo y Nav2
+
+| Nodo | Interfaz ROS | Función en el reto |
+|---|---|---|
+| `/gazebo`, `/map_server`, `/amcl` | `/clock` (reloj simulado), `/map` (mapa), `/initialpose` (entrada de AMCL), `/tf` (transformaciones) | Sitúan a Milo en el mapa de la casa |
+| `/bt_navigator` | Acción `/navigate_to_pose` | Recibe la meta del orquestador y devuelve el resultado del recorrido |
+| `/planner_server`, `/controller_server` | Acciones `/compute_path_to_pose` y `/follow_path` | Calculan y siguen la ruta. La comprobación previa de la Parte 2 solicita un camino hasta la puerta |
+| `/behavior_server`, `/behavior_server_persona` | Acciones `/spin` y `/spin_persona` | Ejecutan los barridos en el punto de búsqueda del objeto y al volver al destinatario |
+
+Los destinos están en [casa_lugares.yaml](vision_hri_nav_ws/src/hri/hri_orchestrator/config/casa_lugares.yaml). Las velocidades de búsqueda se ajustan en [giro_vision_milo.yaml](vision_hri_nav_ws/config/giro_vision_milo.yaml).
+
+#### Garra · Interfaz para el equipo de manipulación
+
+En ambas guías, `/simulador_equipos` ocupa el lugar de la garra. Para probar la implementación física, el equipo de Garra debe sustituir ese proveedor y publicar cada confirmación después de ejecutar la maniobra correspondiente. [Contrato ROS de Garra](vision_hri_nav_ws/src/hri/hri_orchestrator/config/topicos.yaml)
+
+| Sentido | Tópico y tipo | Uso |
+|---|---|---|
+| Orquestador → Garra | `/garra/agarrar` (String) | Solicitar el agarre del objeto pedido |
+| Garra → Orquestador | `/garra/tiene_objeto` (Bool) | Confirmar la sujeción |
+| Orquestador → Garra | `/garra/entregar` (Bool) | Solicitar la entrega al destinatario |
+| Garra → Orquestador | `/garra/entregado` (Bool) | Confirmar la entrega |
+| Orquestador → Garra | `/garra/proceder` (Bool) | Continuar con el agarre en la etapa de la bolsa |
+
+Para consultar el grafo de tu ejecución, pega este bloque en una terminal del PC mientras la prueba esté activa. Usa el contenedor HRI de la guía, que ya tiene configurado el dominio ROS de la simulación.
+
+```bash
+docker exec milo-hri-prueba bash -lc '
+  source /opt/ros/humble/setup.bash
+  ros2 node list
+  ros2 topic list -t
+  ros2 action list -t
+  ros2 service list -t
+'
+```
+
+## Entrega 2 · Visión A+B por separado
+
+### Alcance de la demo A+B
 
 | Componente | Estado |
 |---|---|
@@ -12,11 +94,10 @@ Visión proporciona percepción de personas y objetos para RoboCup@Home. El desa
 | Orquestador emulado | Permite probar pedidos, asociar persona y objeto y avanzar por la misión desde una terminal |
 | Conexión con HRI | Puente de mensajes incluido para integrar el orquestador del equipo |
 | Postura | Prototipos disponibles en `Pose_Estimate/`. Integración en el flujo ROS de esta entrega pendiente |
-| Robot integrado | Pruebas conjuntas con HRI, Navegación y Garra pendientes |
 
 El funcionamiento local de personas, objetos y localización del destinatario fue confirmado en **ROS 2 Lyrical**. Se incluyen instrucciones para **ROS 2 Humble**, cuya validación de esta entrega sigue pendiente.
 
-## Módulos, nodos y tópicos
+### Nodos de la demo A+B
 
 Los nombres siguientes corresponden a la configuración de la demo conjunta con cámara compartida.
 
@@ -58,7 +139,7 @@ Llegada, agarre, regreso, parada y entrega se confirman manualmente desde la ter
 
 Para las pruebas individuales también se incluyen `person_demo` y `search_demo`. La prueba conjunta usa `vision_ab_demo` como único emisor de pedidos. Al integrar HRI, el orquestador central del equipo coordina la misión con los resultados de A/B.
 
-## Objetos que detecta el modelo
+### Objetos que detecta el modelo
 
 El peso `best.pt` incluido detecta **9 clases de objetos**. Usa estas etiquetas exactas al solicitar una búsqueda al Módulo B.
 
@@ -76,7 +157,7 @@ El peso `best.pt` incluido detecta **9 clases de objetos**. Usa estas etiquetas 
 
 Por ejemplo, en la demo escribe `buscar spoon --timeout 60` para buscar una cuchara.
 
-## Entrega 2 · Workspace ROS 2 de A+B
+### Instalación y pruebas de A+B
 
 La entrega incluye el código de A y B, la cámara compartida, el orquestador emulado, el puente HRI, el peso YOLO y las guías para instalar, probar e integrar los componentes.
 
@@ -107,17 +188,3 @@ Los modelos faciales YuNet y SFace se descargan con verificación de integridad.
 | `docs/README_anterior.md` | Presentación anterior del repositorio |
 
 La entrega A+B usa el mismo código en Lyrical y Humble. Las guías por distribución contienen las diferencias de preparación. Las mejoras se preparan en ramas de trabajo y se incorporan mediante pull requests.
-
-## Entrega 3 · Workspace integrado de Milo
-
-En un PC nuevo, sigue los pasos 1 y 2 de la [instalación de Milo](vision_hri_nav_ws/README.md) para clonar el repositorio completo y preparar el workspace con Docker. Una sola instalación sirve para ambas partes. Puedes empezar por cualquiera.
-
-En ambas pruebas, Nav2 mueve a Milo en Gazebo y la garra simulada envía las confirmaciones de agarre y entrega. En ninguna se recoge ni se entrega físicamente el objeto.
-
-### Parte 1 · Interacción por texto
-
-Un script envía por texto el nombre del invitado y su pedido para emular la conversación. La cámara real registra el rostro, detecta el objeto y reconoce al destinatario. [Abrir la guía](vision_hri_nav_ws/Prueba_Vision_HRI_Navegacion_Milo.md).
-
-### Parte 2 · Interacción por voz
-
-La persona responde por un micrófono real, escucha a Milo por un parlante real y muestra el rostro y el objeto a la cámara. Vosk transcribe las respuestas en inglés y Piper reproduce la voz de Milo. [Abrir la guía](vision_hri_nav_ws/Prueba_Voz_Vision_HRI_Milo.md).
